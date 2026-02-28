@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Gut-Causal-Agent · 肠道因果推断系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- 顶部：风险指数 -->
+      <header class="top-header">
+        <div class="risk-panel">
+          <div class="risk-label">当前肠道预警指数</div>
+          <div class="risk-value mono">
+            <span id="risk-score">7.2</span>
+            <span class="risk-max">/10</span>
+          </div>
+          <div class="sparkline-wrapper" aria-hidden="true">
+            <svg viewBox="0 0 100 32" class="sparkline">
+              <polyline
+                id="risk-sparkline"
+                points="0,20 15,24 30,18 45,22 60,16 75,19 90,12 100,14"
+              />
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- 时间轴看板 -->
+      <main class="timeline-dashboard" id="timeline">
+        <!-- 节点由 JS 动态渲染 -->
+      </main>
+
+      <!-- 底部操作区 -->
+      <div class="action-bar">
+        <button id="btn-intake" class="action-button primary">
+          <span class="icon">📸</span>
+          <span class="label">记录摄入变量</span>
+        </button>
+        <button id="btn-outcome" class="action-button danger">
+          <span class="icon">💩</span>
+          <span class="label">记录症状锚点</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 摄入记录 Action Sheet -->
+    <div id="intake-sheet" class="sheet hidden" aria-hidden="true">
+      <div class="sheet-backdrop" data-close-sheet="intake"></div>
+      <div class="sheet-content">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">记录摄入变量</div>
+        <div class="sheet-actions">
+          <button id="intake-camera" class="sheet-button">
+            <span class="icon">📷</span>
+            <span class="text">调用相机</span>
+          </button>
+          <button id="intake-gallery" class="sheet-button">
+            <span class="icon">🖼</span>
+            <span class="text">从相册选择</span>
+          </button>
+        </div>
+        <p class="sheet-hint">
+          图片仅用于本地时间戳与标签识别，可选读取 EXIF 时间；原始数据不上传服务器。
+        </p>
+      </div>
+      <!-- 隐藏文件选择，用于相机 / 相册 -->
+      <input id="file-camera" type="file" accept="image/*" capture="environment" class="hidden-input" />
+      <input id="file-gallery" type="file" accept="image/*" class="hidden-input" />
+    </div>
+
+    <!-- 双模校准面板 -->
+    <div id="calibration-sheet" class="sheet hidden" aria-hidden="true">
+      <div class="sheet-backdrop" data-close-sheet="calibration"></div>
+      <div class="sheet-content calibration">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">摄入节点校准</div>
+        <div class="calibration-meta mono" id="calibration-meta"></div>
+        <div class="calibration-section">
+          <div class="section-title">量化微调（标签级）</div>
+          <div id="tag-list" class="tag-list">
+            <!-- 标签 chips -->
+          </div>
+          <div class="tag-input-row">
+            <input
+              id="tag-input"
+              class="field-input mono"
+              placeholder="输入新标签，例如：#高脂"
+            />
+            <button id="btn-add-tag" class="btn-primary tag-confirm-btn">确认添加</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
+
